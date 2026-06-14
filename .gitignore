@@ -31,3 +31,6 @@ test-results/
 # Claude Code harness artifacts
 .claude/scheduled_tasks.lock
 .e2e-fixtures/
+
+# Next.js generated types
+apps/web/next-env.d.ts
