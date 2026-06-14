@@ -29,6 +29,20 @@ Browser ──> CloudFront + S3 (Next.js static export)
 - **`apps/web`** — Next.js static export SPA: single dashboard, `/u/<username>` routing, JA/EN i18n.
 - **`terraform`** — Lambda + API Gateway + CloudFront + S3 + Route53/ACM; conftest policies.
 
+## Prerequisites
+
+The toolchain (Node, Terraform, awscli, lefthook, conftest) is pinned in
+[`mise.toml`](./mise.toml). Install [mise](https://mise.jdx.dev/), then from the repo root:
+
+```bash
+mise install          # install the pinned tool versions
+```
+
+If you use [direnv](https://direnv.net/), the included `.envrc` auto-activates these tools
+when you `cd` in (`direnv allow` once). Either way the `make` targets resolve tools via
+mise shims, so they work even without direnv. No AWS account or `.env` is needed for local
+development — the API fetches Credly's public endpoint live.
+
 ## Local development
 
 ```bash
@@ -44,10 +58,12 @@ Open http://localhost:3000 and enter a Credly username (e.g. `tomohiko-takahashi
 ```bash
 make test             # unit tests + lint (fast)
 make test-api         # API handler tests (Credly mocked)
-make test-e2e-local   # Playwright against the local stack
+make test-e2e-local   # Playwright against the local stack (needs `make dev-stack` running)
 make test-integration ENV=dev   # golden path against deployed dev
 make test-e2e-dev     # Playwright against deployed dev
 ```
+
+The Playwright targets need browsers installed once: `cd apps/web && npx playwright install chromium`.
 
 ## Deployment
 
